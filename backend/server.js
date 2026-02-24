@@ -1,16 +1,21 @@
 import express from "express";
 import "dotenv/config";
 import { pool } from "./config/db.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
+app.use(express.json());
 
-app.get("/", async (req, res) => {
-  const [rows] = await pool.query("SELECT 1");
-  res.json({ message: "API OK", db: rows });
+// (pour voir les requêtes)
+app.use((req, res, next) => {
+  console.log(" REQUETE :", req.method, req.url);
+  next();
 });
 
-const PORT = process.env.PORT || 3000;
+app.use("/api/auth", authRoutes);
+
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log("Server is running on port", PORT);
+  console.log(`server ouvert sur http://localhost:${PORT}`);
 });
